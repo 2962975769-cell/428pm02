@@ -1,0 +1,96 @@
+<view class="page">
+  <view class="search-bar" bindtap="goToSearch">
+    <view class="search-input">
+      <image class="search-icon" src="/images/icon/search.png"></image>
+      <text class="search-placeholder">搜索商品</text>
+    </view>
+  </view>
+
+  <view class="banner-container" wx:if="{{banners.length > 0}}">
+    <swiper class="banner-swiper" indicator-dots="true" autoplay="true" interval="3000" duration="500" bindchange="bannerChange">
+      <swiper-item wx:for="{{banners}}" wx:key="_id">
+        <image class="banner-image" src="{{item.image}}" mode="aspectFill" bindtap="goToBannerDetail" data-item="{{item}}"></image>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <view class="category-container" wx:if="{{categories.length > 0}}">
+    <view class="category-list">
+      <view class="category-item" wx:for="{{categories}}" wx:key="_id" bindtap="goToCategory" data-category="{{item}}">
+        <image class="category-icon" src="{{item.icon}}"></image>
+        <text class="category-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-container" wx:if="{{hotGoods.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">🔥 热门推荐</text>
+      <view class="section-more" bindtap="goToMoreHot">
+        <text>查看更多</text>
+        <image class="arrow-icon" src="/images/icon/arrow-right.png"></image>
+      </view>
+    </view>
+    <view class="goods-grid">
+      <view class="goods-item" wx:for="{{hotGoods}}" wx:key="_id" bindtap="goToGoodsDetail" data-id="{{item._id}}">
+        <image class="goods-image" src="{{item.image}}" mode="aspectFill"></image>
+        <view class="goods-info">
+          <view class="goods-name">{{item.name}}</view>
+          <view class="goods-price-row">
+            <text class="goods-price">¥{{item.price}}</text>
+            <text class="goods-original-price" wx:if="{{item.originalPrice > item.price}}">¥{{item.originalPrice}}</text>
+          </view>
+          <view class="goods-sales">已售{{item.sales}}件</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-container" wx:if="{{newGoods.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">✨ 新品上市</text>
+      <view class="section-more" bindtap="goToMoreNew">
+        <text>查看更多</text>
+        <image class="arrow-icon" src="/images/icon/arrow-right.png"></image>
+      </view>
+    </view>
+    <view class="goods-grid">
+      <view class="goods-item" wx:for="{{newGoods}}" wx:key="_id" bindtap="goToGoodsDetail" data-id="{{item._id}}">
+        <image class="goods-image" src="{{item.image}}" mode="aspectFill"></image>
+        <view class="goods-info">
+          <view class="goods-name">{{item.name}}</view>
+          <view class="goods-price-row">
+            <text class="goods-price">¥{{item.price}}</text>
+            <text class="goods-original-price" wx:if="{{item.originalPrice > item.price}}">¥{{item.originalPrice}}</text>
+          </view>
+          <view class="goods-sales">已售{{item.sales}}件</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-container" wx:if="{{recommendGoods.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">💎 精选推荐</text>
+    </view>
+    <view class="goods-grid">
+      <view class="goods-item" wx:for="{{recommendGoods}}" wx:key="_id" bindtap="goToGoodsDetail" data-id="{{item._id}}">
+        <image class="goods-image" src="{{item.image}}" mode="aspectFill"></image>
+        <view class="goods-info">
+          <view class="goods-name">{{item.name}}</view>
+          <view class="goods-price-row">
+            <text class="goods-price">¥{{item.price}}</text>
+            <text class="goods-original-price" wx:if="{{item.originalPrice > item.price}}">¥{{item.originalPrice}}</text>
+          </view>
+          <view class="goods-sales">已售{{item.sales}}件</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{loading}}">
+    <view class="loading">
+      <text>加载中...</text>
+    </view>
+  </view>
+</view>

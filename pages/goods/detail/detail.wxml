@@ -1,0 +1,149 @@
+<view class="page" wx:if="{{!loading}}">
+  <view class="goods-images">
+    <swiper class="image-swiper" indicator-dots="true" autoplay="true" interval="3000" duration="500" bindchange="imageChange">
+      <swiper-item wx:for="{{goods.images}}" wx:key="*this" bindtap="previewImage" data-index="{{index}}">
+        <image class="goods-image" src="{{item}}" mode="aspectFill"></image>
+      </swiper-item>
+    </swiper>
+    <view class="image-indicator">{{currentImageIndex + 1}}/{{goods.images.length}}</view>
+  </view>
+
+  <view class="goods-info card">
+    <view class="goods-price-row">
+      <text class="goods-price">¥{{goods.price}}</text>
+      <text class="goods-original-price" wx:if="{{goods.originalPrice > goods.price}}">¥{{goods.originalPrice}}</text>
+      <view class="goods-discount" wx:if="{{goods.originalPrice > goods.price}}">
+        <text>{{((1 - goods.price / goods.originalPrice) * 10).toFixed(1)}}折</text>
+      </view>
+    </view>
+    
+    <view class="goods-name">{{goods.name}}</view>
+    
+    <view class="goods-meta">
+      <text class="meta-item">销量 {{goods.sales}}</text>
+      <text class="meta-item">库存 {{goods.stock}}</text>
+      <view class="goods-tags" wx:if="{{goods.isHot || goods.isNew || goods.isRecommend}}">
+        <text class="tag tag-hot" wx:if="{{goods.isHot}}">热卖</text>
+        <text class="tag tag-new" wx:if="{{goods.isNew}}">新品</text>
+        <text class="tag tag-discount" wx:if="{{goods.isRecommend}}">推荐</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="spec-section card" bindtap="openSpecSelector">
+    <view class="spec-header">
+      <text class="spec-title">已选</text>
+      <view class="spec-selected">
+        <text wx:if="{{Object.keys(selectedSpec).length > 0}}">
+          <block wx:for="{{selectedSpec}}" wx:for-item="value" wx:for-index="key" wx:key="key">
+            {{key}}: {{value}} 
+          </block>
+        </text>
+        <text wx:else>请选择规格</text>
+      </view>
+      <image class="arrow-icon" src="/images/icon/arrow-right.png"></image>
+    </view>
+  </view>
+
+  <view class="goods-desc card">
+    <view class="desc-title">商品详情</view>
+    <view class="desc-content">
+      <text>{{goods.description}}</text>
+    </view>
+    
+    <view class="desc-images" wx:if="{{goods.detailImages && goods.detailImages.length > 0}}">
+      <image class="desc-image" wx:for="{{goods.detailImages}}" wx:key="*this" src="{{item}}" mode="widthFix"></image>
+    </view>
+  </view>
+
+  <view class="safe-area-bottom"></view>
+</view>
+
+<view class="bottom-bar">
+  <view class="bar-left">
+    <view class="bar-item" bindtap="goToHome">
+      <image class="bar-icon" src="/images/icon/home.png"></image>
+      <text class="bar-text">首页</text>
+    </view>
+    <view class="bar-item" bindtap="goToCart">
+      <view class="cart-icon-wrapper">
+        <image class="bar-icon" src="/images/icon/cart-gray.png"></image>
+        <view class="badge" wx:if="{{cartCount > 0}}">{{cartCount > 99 ? '99+' : cartCount}}</view>
+      </view>
+      <text class="bar-text">购物车</text>
+    </view>
+    <view class="bar-item" bindtap="shareGoods">
+      <image class="bar-icon" src="/images/icon/share.png"></image>
+      <text class="bar-text">分享</text>
+    </view>
+  </view>
+  
+  <view class="bar-right">
+    <view class="btn btn-outline btn-small" bindtap="openSpecSelector" data-type="cart">
+      <text>加入购物车</text>
+    </view>
+    <view class="btn btn-primary btn-small" bindtap="openSpecSelector" data-type="buy">
+      <text>立即购买</text>
+    </view>
+  </view>
+</view>
+
+<view class="spec-mask" wx:if="{{showSpecSelector}}" bindtap="closeSpecSelector"></view>
+<view class="spec-selector {{showSpecSelector ? 'show' : ''}}">
+  <view class="spec-header">
+    <view class="spec-goods-info">
+      <image class="spec-goods-image" src="{{goods.image}}"></image>
+      <view class="spec-goods-detail">
+        <text class="spec-goods-price">¥{{goods.price}}</text>
+        <text class="spec-goods-stock">库存 {{goods.stock}}</text>
+        <text class="spec-goods-selected">
+          已选：<block wx:for="{{selectedSpec}}" wx:for-item="value" wx:for-index="key" wx:key="key">
+            {{key}}: {{value}} 
+          </block>
+        </text>
+      </view>
+    </view>
+    <view class="spec-close" bindtap="closeSpecSelector">
+      <image class="close-icon" src="/images/icon/close.png"></image>
+    </view>
+  </view>
+
+  <view class="spec-content">
+    <view class="spec-group" wx:for="{{goods.specs}}" wx:key="name">
+      <view class="spec-group-title">{{item.name}}</view>
+      <view class="spec-values">
+        <view class="spec-value {{selectedSpec[item.name] === specValue ? 'active' : ''}}" 
+              wx:for="{{item.values}}" wx:for-item="specValue" wx:key="*this"
+              bindtap="selectSpec" data-spec="{{item.name}}" data-value="{{specValue}}">
+          <text>{{specValue}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="quantity-group">
+      <view class="quantity-title">数量</view>
+      <view class="quantity-selector">
+        <view class="quantity-btn {{quantity <= 1 ? 'disabled' : ''}}" bindtap="quantityChange" data-type="minus">
+          <text>-</text>
+        </view>
+        <input class="quantity-input" type="number" value="{{quantity}}" bindinput="quantityInput"></input>
+        <view class="quantity-btn" bindtap="quantityChange" data-type="plus">
+          <text>+</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="spec-footer safe-area-bottom">
+    <view class="btn btn-outline" wx:if="{{specActionType === 'cart'}}" bindtap="addToCart">
+      <text>加入购物车</text>
+    </view>
+    <view class="btn btn-primary" wx:else bindtap="buyNow">
+      <text>立即购买</text>
+    </view>
+  </view>
+</view>
+
+<view class="loading-page" wx:if="{{loading}}">
+  <text>加载中...</text>
+</view>

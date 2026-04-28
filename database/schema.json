@@ -1,0 +1,481 @@
+{
+  "collections": [
+    {
+      "name": "users",
+      "description": "用户表",
+      "fields": {
+        "_id": "string",
+        "_openid": "string",
+        "nickName": "string",
+        "avatarUrl": "string",
+        "phone": "string",
+        "role": "string",
+        "balance": "number",
+        "points": "number",
+        "distributorId": "string",
+        "parentDistributorId": "string",
+        "isDistributor": "boolean",
+        "distributorLevel": "number",
+        "totalCommission": "number",
+        "availableCommission": "number",
+        "teamCount": "number",
+        "status": "number",
+        "createTime": "date",
+        "updateTime": "date",
+        "lastLoginTime": "date"
+      },
+      "indexes": [
+        { "fields": { "_openid": 1 }, "unique": true },
+        { "fields": { "phone": 1 }, "unique": false },
+        { "fields": { "distributorId": 1 }, "unique": false },
+        { "fields": { "parentDistributorId": 1 }, "unique": false },
+        { "fields": { "isDistributor": 1 }, "unique": false }
+      ]
+    },
+    {
+      "name": "goods",
+      "description": "商品表",
+      "fields": {
+        "_id": "string",
+        "name": "string",
+        "categoryId": "string",
+        "categoryName": "string",
+        "price": "number",
+        "originalPrice": "number",
+        "costPrice": "number",
+        "stock": "number",
+        "sales": "number",
+        "images": "array",
+        "image": "string",
+        "description": "string",
+        "detailImages": "array",
+        "specs": "array",
+        "isHot": "boolean",
+        "isNew": "boolean",
+        "isRecommend": "boolean",
+        "commissionRate": "number",
+        "commissionAmount": "number",
+        "sort": "number",
+        "status": "number",
+        "merchantId": "string",
+        "createTime": "date",
+        "updateTime": "date"
+      },
+      "indexes": [
+        { "fields": { "categoryId": 1 }, "unique": false },
+        { "fields": { "status": 1 }, "unique": false },
+        { "fields": { "isHot": 1 }, "unique": false },
+        { "fields": { "isNew": 1 }, "unique": false },
+        { "fields": { "isRecommend": 1 }, "unique": false },
+        { "fields": { "sales": -1 }, "unique": false },
+        { "fields": { "price": 1 }, "unique": false },
+        { "fields": { "createTime": -1 }, "unique": false }
+      ]
+    },
+    {
+      "name": "categories",
+      "description": "商品分类表",
+      "fields": {
+        "_id": "string",
+        "name": "string",
+        "icon": "string",
+        "parentId": "string",
+        "level": "number",
+        "sort": "number",
+        "status": "number",
+        "createTime": "date",
+        "updateTime": "date"
+      },
+      "indexes": [
+        { "fields": { "parentId": 1 }, "unique": false },
+        { "fields": { "sort": 1 }, "unique": false },
+        { "fields": { "status": 1 }, "unique": false }
+      ]
+    },
+    {
+      "name": "orders",
+      "description": "订单表",
+      "fields": {
+        "_id": "string",
+        "orderNo": "string",
+        "userId": "string",
+        "merchantId": "string",
+        "totalAmount": "number",
+        "discountAmount": "number",
+        "payAmount": "number",
+        "freight": "number",
+        "pointsUsed": "number",
+        "pointsEarned": "number",
+        "status": "string",
+        "payStatus": "string",
+        "payTime": "date",
+        "shipStatus": "string",
+        "shipTime": "date",
+        "receiveTime": "date",
+        "completeTime": "date",
+        "cancelTime": "date",
+        "address": "object",
+        "remark": "string",
+        "couponId": "string",
+        "distributorId": "string",
+        "commissionAmount": "number",
+        "commissionSettled": "boolean",
+        "createTime": "date",
+        "updateTime": "date"
+      },
+      "indexes": [
+        { "fields": { "orderNo": 1 }, "unique": true },
+        { "fields": { "userId": 1 }, "unique": false },
+        { "fields": { "merchantId": 1 }, "unique": false },
+        { "fields": { "status": 1 }, "unique": false },
+        { "fields": { "payStatus": 1 }, "unique": false },
+        { "fields": { "distributorId": 1 }, "unique": false },
+        { "fields": { "createTime": -1 }, "unique": false }
+      ]
+    },
+    {
+      "name": "order_items",
+      "description": "订单商品明细表",
+      "fields": {
+        "_id": "string",
+        "orderId": "string",
+        "orderNo": "string",
+        "goodsId": "string",
+        "goodsName": "string",
+        "goodsImage": "string",
+        "specs": "object",
+        "price": "number",
+        "quantity": "number",
+        "totalAmount": "number",
+        "commissionRate": "number",
+        "commissionAmount": "number",
+        "refundStatus": "string",
+        "refundAmount": "number",
+        "createTime": "date"
+      },
+      "indexes": [
+        { "fields": { "orderId": 1 }, "unique": false },
+        { "fields": { "goodsId": 1 }, "unique": false }
+      ]
+    },
+    {
+      "name": "carts",
+      "description": "购物车表",
+      "fields": {
+        "_id": "string",
+        "userId": "string",
+        "goodsId": "string",
+        "goodsName": "string",
+        "goodsImage": "string",
+        "price": "number",
+        "originalPrice": "number",
+        "specs": "object",
+        "quantity": "number",
+        "selected": "boolean",
+        "createTime": "date",
+        "updateTime": "date"
+      },
+      "indexes": [
+        { "fields": { "userId": 1 }, "unique": false },
+        { "fields": { "goodsId": 1 }, "unique": false }
+      ]
+    },
+    {
+      "name": "commissions",
+      "description": "佣金记录表",
+      "fields": {
+        "_id": "string",
+        "distributorId": "string",
+        "orderId": "string",
+        "orderNo": "string",
+        "orderItemId": "string",
+        "goodsId": "string",
+        "goodsName": "string",
+        "level": "number",
+        "amount": "number",
+        "rate": "number",
+        "status": "string",
+        "settleTime": "date",
+        "createTime": "date"
+      },
+      "indexes": [
+        { "fields": { "distributorId": 1 }, "unique": false },
+        { "fields": { "orderId": 1 }, "unique": false },
+        { "fields": { "status": 1 }, "unique": false },
+        { "fields": { "createTime": -1 }, "unique": false }
+      ]
+    },
+    {
+      "name": "teams",
+      "description": "团队关系表",
+      "fields": {
+        "_id": "string",
+        "distributorId": "string",
+        "memberId": "string",
+        "level": "number",
+        "parentId": "string",
+        "status": "number",
+        "createTime": "date"
+      },
+      "indexes": [
+        { "fields": { "distributorId": 1 }, "unique": false },
+        { "fields": { "memberId": 1 }, "unique": false },
+        { "fields": { "parentId": 1 }, "unique": false }
+      ]
+    },
+    {
+      "name": "withdraws",
+      "description": "提现记录表",
+      "fields": {
+        "_id": "string",
+        "distributorId": "string",
+        "amount": "number",
+        "fee": "number",
+        "realAmount": "number",
+        "status": "string",
+        "bankName": "string",
+        "bankAccount": "string",
+        "accountName": "string",
+        "auditTime": "date",
+        "auditRemark": "string",
+        "payTime": "date",
+        "createTime": "date"
+      },
+      "indexes": [
+        { "fields": { "distributorId": 1 }, "unique": false },
+        { "fields": { "status": 1 }, "unique": false },
+        { "fields": { "createTime": -1 }, "unique": false }
+      ]
+    },
+    {
+      "name": "coupons",
+      "description": "优惠券表",
+      "fields": {
+        "_id": "string",
+        "name": "string",
+        "type": "string",
+        "amount": "number",
+        "minAmount": "number",
+        "discount": "number",
+        "totalCount": "number",
+        "usedCount": "number",
+        "startTime": "date",
+        "endTime": "date",
+        "scope": "string",
+        "categoryIds": "array",
+        "goodsIds": "array",
+        "status": "number",
+        "createTime": "date"
+      },
+      "indexes": [
+        { "fields": { "status": 1 }, "unique": false },
+        { "fields": { "startTime": 1 }, "unique": false },
+        { "fields": { "endTime": 1 }, "unique": false }
+      ]
+    },
+    {
+      "name": "user_coupons",
+      "description": "用户优惠券表",
+      "fields": {
+        "_id": "string",
+        "userId": "string",
+        "couponId": "string",
+        "status": "string",
+        "orderId": "string",
+        "useTime": "date",
+        "expireTime": "date",
+        "createTime": "date"
+      },
+      "indexes": [
+        { "fields": { "userId": 1 }, "unique": false },
+        { "fields": { "couponId": 1 }, "unique": false },
+        { "fields": { "status": 1 }, "unique": false }
+      ]
+    },
+    {
+      "name": "groups",
+      "description": "拼团活动表",
+      "fields": {
+        "_id": "string",
+        "goodsId": "string",
+        "goodsName": "string",
+        "goodsImage": "string",
+        "groupPrice": "number",
+        "originalPrice": "number",
+        "minCount": "number",
+        "maxCount": "number",
+        "startTime": "date",
+        "endTime": "date",
+        "totalStock": "number",
+        "soldStock": "number",
+        "status": "number",
+        "createTime": "date"
+      },
+      "indexes": [
+        { "fields": { "goodsId": 1 }, "unique": false },
+        { "fields": { "status": 1 }, "unique": false },
+        { "fields": { "startTime": 1 }, "unique": false },
+        { "fields": { "endTime": 1 }, "unique": false }
+      ]
+    },
+    {
+      "name": "group_orders",
+      "description": "拼团订单表",
+      "fields": {
+        "_id": "string",
+        "groupId": "string",
+        "leaderId": "string",
+        "orderId": "string",
+        "orderNo": "string",
+        "userId": "string",
+        "status": "string",
+        "joinCount": "number",
+        "successTime": "date",
+        "failTime": "date",
+        "createTime": "date"
+      },
+      "indexes": [
+        { "fields": { "groupId": 1 }, "unique": false },
+        { "fields": { "leaderId": 1 }, "unique": false },
+        { "fields": { "userId": 1 }, "unique": false },
+        { "fields": { "status": 1 }, "unique": false }
+      ]
+    },
+    {
+      "name": "seckills",
+      "description": "秒杀活动表",
+      "fields": {
+        "_id": "string",
+        "goodsId": "string",
+        "goodsName": "string",
+        "goodsImage": "string",
+        "seckillPrice": "number",
+        "originalPrice": "number",
+        "stock": "number",
+        "soldStock": "number",
+        "startTime": "date",
+        "endTime": "date",
+        "status": "number",
+        "createTime": "date"
+      },
+      "indexes": [
+        { "fields": { "goodsId": 1 }, "unique": false },
+        { "fields": { "status": 1 }, "unique": false },
+        { "fields": { "startTime": 1 }, "unique": false },
+        { "fields": { "endTime": 1 }, "unique": false }
+      ]
+    },
+    {
+      "name": "favorites",
+      "description": "收藏表",
+      "fields": {
+        "_id": "string",
+        "userId": "string",
+        "goodsId": "string",
+        "goods": "object",
+        "createTime": "date"
+      },
+      "indexes": [
+        { "fields": { "userId": 1 }, "unique": false },
+        { "fields": { "goodsId": 1 }, "unique": false }
+      ]
+    },
+    {
+      "name": "addresses",
+      "description": "收货地址表",
+      "fields": {
+        "_id": "string",
+        "userId": "string",
+        "name": "string",
+        "phone": "string",
+        "province": "string",
+        "city": "string",
+        "district": "string",
+        "detail": "string",
+        "isDefault": "boolean",
+        "createTime": "date",
+        "updateTime": "date"
+      },
+      "indexes": [
+        { "fields": { "userId": 1 }, "unique": false },
+        { "fields": { "isDefault": 1 }, "unique": false }
+      ]
+    },
+    {
+      "name": "banners",
+      "description": "轮播图表",
+      "fields": {
+        "_id": "string",
+        "image": "string",
+        "link": "string",
+        "linkType": "string",
+        "sort": "number",
+        "status": "number",
+        "createTime": "date"
+      },
+      "indexes": [
+        { "fields": { "sort": 1 }, "unique": false },
+        { "fields": { "status": 1 }, "unique": false }
+      ]
+    },
+    {
+      "name": "after_sales",
+      "description": "售后记录表",
+      "fields": {
+        "_id": "string",
+        "orderId": "string",
+        "orderItemId": "string",
+        "userId": "string",
+        "type": "string",
+        "reason": "string",
+        "description": "string",
+        "images": "array",
+        "amount": "number",
+        "status": "string",
+        "auditTime": "date",
+        "auditRemark": "string",
+        "refundTime": "date",
+        "refundAmount": "number",
+        "createTime": "date"
+      },
+      "indexes": [
+        { "fields": { "orderId": 1 }, "unique": false },
+        { "fields": { "userId": 1 }, "unique": false },
+        { "fields": { "status": 1 }, "unique": false }
+      ]
+    },
+    {
+      "name": "points_records",
+      "description": "积分记录表",
+      "fields": {
+        "_id": "string",
+        "userId": "string",
+        "type": "string",
+        "amount": "number",
+        "balance": "number",
+        "description": "string",
+        "orderId": "string",
+        "createTime": "date"
+      },
+      "indexes": [
+        { "fields": { "userId": 1 }, "unique": false },
+        { "fields": { "type": 1 }, "unique": false },
+        { "fields": { "createTime": -1 }, "unique": false }
+      ]
+    },
+    {
+      "name": "settings",
+      "description": "系统配置表",
+      "fields": {
+        "_id": "string",
+        "key": "string",
+        "value": "string",
+        "description": "string",
+        "updateTime": "date"
+      },
+      "indexes": [
+        { "fields": { "key": 1 }, "unique": true }
+      ]
+    }
+  ]
+}
