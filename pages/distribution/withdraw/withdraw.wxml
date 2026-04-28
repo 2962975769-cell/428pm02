@@ -1,0 +1,95 @@
+<view class="page" wx:if="{{!loading}}">
+  <view class="stats-section card">
+    <view class="stats-header">
+      <text class="stats-title">提现统计</text>
+      <view class="apply-btn" bindtap="goToApply">
+        <text>申请提现</text>
+      </view>
+    </view>
+    <view class="stats-grid">
+      <view class="stat-item">
+        <text class="stat-value">{{stats.totalWithdraw}}</text>
+        <text class="stat-label">累计提现</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value pending">{{stats.pendingWithdraw}}</text>
+        <text class="stat-label">审核中</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value success">{{stats.successWithdraw}}</text>
+        <text class="stat-label">已到账</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="filter-section card">
+    <view class="filter-list">
+      <view class="filter-item {{currentStatus === '' ? 'active' : ''}}" bindtap="switchStatus" data-status="">
+        <text>全部</text>
+      </view>
+      <view class="filter-item {{currentStatus === 'pending' ? 'active' : ''}}" bindtap="switchStatus" data-status="pending">
+        <text>审核中</text>
+      </view>
+      <view class="filter-item {{currentStatus === 'success' ? 'active' : ''}}" bindtap="switchStatus" data-status="success">
+        <text>已到账</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="list-section card" wx:if="{{withdrawList.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">提现记录</text>
+    </view>
+    
+    <view class="withdraw-list">
+      <view class="withdraw-item" wx:for="{{withdrawList}}" wx:key="_id" bindtap="goToDetail" data-id="{{item._id}}">
+        <view class="item-header">
+          <text class="amount-text">-¥{{item.amount.toFixed(2)}}</text>
+          <view class="status-badge" style="background-color: {{item.statusColor}};">
+            <text>{{item.statusText}}</text>
+          </view>
+        </view>
+        <view class="item-body">
+          <view class="item-row">
+            <text class="item-label">提现方式</text>
+            <text class="item-value">{{item.bankName}}</text>
+          </view>
+          <view class="item-row">
+            <text class="item-label">到账金额</text>
+            <text class="item-value">¥{{item.realAmount.toFixed(2)}}</text>
+          </view>
+          <view class="item-row">
+            <text class="item-label">提现手续费</text>
+            <text class="item-value">¥{{item.fee.toFixed(2)}}</text>
+          </view>
+        </view>
+        <view class="item-footer">
+          <text class="create-time">申请时间: {{item.createTime}}</text>
+          <text class="audit-time" wx:if="{{item.auditTime}}">审核时间: {{item.auditTime}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-section card" wx:else>
+    <image class="empty-image" src="/images/empty-withdraw.png"></image>
+    <text class="empty-text">暂无提现记录</text>
+    <view class="empty-tip">
+      <text>佣金满100元即可申请提现</text>
+    </view>
+  </view>
+
+  <view class="load-more" wx:if="{{loading && withdrawList.length > 0}}">
+    <text>加载更多...</text>
+  </view>
+
+  <view class="no-more" wx:if="{{!hasMore && withdrawList.length > 0}}">
+    <text>没有更多了</text>
+  </view>
+
+  <view class="safe-area-bottom"></view>
+</view>
+
+<view class="loading-page" wx:if="{{loading && withdrawList.length === 0}}">
+  <text>加载中...</text>
+</view>

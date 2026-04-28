@@ -1,0 +1,70 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/goods/list/list",
+    "pages/goods/detail/detail",
+    "pages/cart/cart",
+    "pages/user/user",
+    "pages/order/list/list",
+    "pages/order/detail/detail",
+    "pages/merchant/index/index",
+    "pages/merchant/goods/manage/manage",
+    "pages/merchant/orders/orders",
+    "pages/distribution/index/index",
+    "pages/distribution/team/team",
+    "pages/distribution/commission/commission",
+    "pages/distribution/withdraw/withdraw",
+    "pages/marketing/group/group",
+    "pages/marketing/seckill/seckill"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#ff6b6b",
+    "navigationBarTitleText": "微商店",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f5f5"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#ff6b6b",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/tabbar/home.png",
+        "selectedIconPath": "images/tabbar/home-active.png"
+      },
+      {
+        "pagePath": "pages/goods/list/list",
+        "text": "商品",
+        "iconPath": "images/tabbar/goods.png",
+        "selectedIconPath": "images/tabbar/goods-active.png"
+      },
+      {
+        "pagePath": "pages/cart/cart",
+        "text": "购物车",
+        "iconPath": "images/tabbar/cart.png",
+        "selectedIconPath": "images/tabbar/cart-active.png"
+      },
+      {
+        "pagePath": "pages/user/user",
+        "text": "我的",
+        "iconPath": "images/tabbar/user.png",
+        "selectedIconPath": "images/tabbar/user-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "cloud": true,
+  "permission": {
+    "scope.userLocation": {
+      "desc": "您的位置信息将用于配送地址获取"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation"
+  ]
+}

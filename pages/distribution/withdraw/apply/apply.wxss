@@ -1,0 +1,280 @@
+.page {
+  background-color: #f5f5f5;
+  min-height: 100vh;
+  padding-bottom: 140rpx;
+}
+
+.balance-section {
+  margin: 20rpx;
+  padding: 30rpx;
+}
+
+.section-header {
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.balance-info {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 20rpx;
+}
+
+.balance-amount {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #ff6b6b;
+}
+
+.quick-input {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.quick-btn {
+  padding: 8rpx 24rpx;
+  background-color: #f5f5f5;
+  border-radius: 20rpx;
+  margin-left: 15rpx;
+}
+
+.quick-btn text {
+  font-size: 24rpx;
+  color: #666666;
+}
+
+.form-section {
+  margin: 0 20rpx 20rpx;
+  padding: 20rpx 30rpx;
+}
+
+.form-item {
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.form-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.form-label {
+  font-size: 28rpx;
+  color: #333333;
+  margin-bottom: 15rpx;
+}
+
+.form-value-row {
+  display: flex;
+  align-items: center;
+}
+
+.currency {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #ff6b6b;
+  margin-right: 10rpx;
+}
+
+.form-input {
+  flex: 1;
+  font-size: 32rpx;
+  color: #333333;
+}
+
+.amount-input {
+  font-weight: bold;
+}
+
+.form-value {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.form-value.placeholder {
+  color: #999999;
+}
+
+.arrow-icon {
+  width: 24rpx;
+  height: 24rpx;
+}
+
+.form-tip {
+  font-size: 22rpx;
+  color: #999999;
+  margin-top: 10rpx;
+}
+
+.preview-section {
+  margin: 0 20rpx 20rpx;
+  padding: 20rpx 30rpx;
+}
+
+.preview-list {
+  padding-top: 10rpx;
+}
+
+.preview-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12rpx 0;
+}
+
+.preview-item.total {
+  padding-top: 20rpx;
+  margin-top: 10rpx;
+  border-top: 1rpx solid #f5f5f5;
+}
+
+.preview-label {
+  font-size: 26rpx;
+  color: #666666;
+}
+
+.preview-value {
+  font-size: 26rpx;
+  color: #333333;
+}
+
+.preview-value.total-value {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #ff6b6b;
+}
+
+.rules-section {
+  margin: 0 20rpx 20rpx;
+  padding: 20rpx 30rpx;
+}
+
+.rules-content {
+  padding-top: 10rpx;
+}
+
+.rule-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 15rpx;
+}
+
+.rule-item:last-child {
+  margin-bottom: 0;
+}
+
+.rule-dot {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  background-color: #ff6b6b;
+  margin-top: 10rpx;
+  margin-right: 15rpx;
+  flex-shrink: 0;
+}
+
+.rule-text {
+  flex: 1;
+  font-size: 24rpx;
+  color: #666666;
+  line-height: 1.6;
+}
+
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20rpx 30rpx;
+  padding-bottom: calc(20rpx + constant(safe-area-inset-bottom));
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  background-color: #ffffff;
+  box-shadow: 0 -2rpx 10rpx rgba(0, 0, 0, 0.05);
+  z-index: 100;
+}
+
+.submit-btn {
+  width: 100%;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #ff6b6b 0%, #ff8e8e 100%);
+  border-radius: 44rpx;
+}
+
+.submit-btn.disabled {
+  background: #cccccc;
+}
+
+.submit-btn text {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.picker-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+}
+
+.picker-container {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ffffff;
+  border-radius: 20rpx 20rpx 0 0;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+  z-index: 1001;
+}
+
+.picker-container.show {
+  transform: translateY(0);
+}
+
+.picker-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25rpx 30rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.picker-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.picker-cancel text {
+  font-size: 28rpx;
+  color: #999999;
+}
+
+.picker-view {
+  height: 400rpx;
+}
+
+.picker-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.picker-item text {
+  font-size: 28rpx;
+  color: #333333;
+}

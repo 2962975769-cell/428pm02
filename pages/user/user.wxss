@@ -1,0 +1,280 @@
+.page {
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+.user-header {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ff8e8e 100%);
+  padding: 60rpx 30rpx 40rpx;
+  display: flex;
+  align-items: center;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.user-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  border: 4rpx solid rgba(255, 255, 255, 0.5);
+  margin-right: 20rpx;
+}
+
+.user-detail {
+  flex: 1;
+}
+
+.user-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #ffffff;
+  margin-bottom: 10rpx;
+}
+
+.user-tags {
+  display: flex;
+}
+
+.tag {
+  font-size: 20rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+  margin-right: 10rpx;
+}
+
+.tag-merchant {
+  background-color: rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+}
+
+.tag-distributor {
+  background-color: rgba(255, 215, 0, 0.8);
+  color: #ffffff;
+}
+
+.user-setting {
+  padding: 10rpx;
+}
+
+.setting-icon {
+  width: 44rpx;
+  height: 44rpx;
+}
+
+.login-btn {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.login-text {
+  font-size: 32rpx;
+  color: #ffffff;
+  margin-left: 20rpx;
+}
+
+.user-stats {
+  margin: -20rpx 20rpx 20rpx;
+  padding: 30rpx;
+  display: flex;
+  align-items: center;
+  position: relative;
+  z-index: 10;
+}
+
+.stat-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-value {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #999999;
+  margin-top: 8rpx;
+}
+
+.stat-divider {
+  width: 1rpx;
+  height: 60rpx;
+  background-color: #eeeeee;
+}
+
+.order-section {
+  margin: 0 20rpx 20rpx;
+  padding: 20rpx 30rpx;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.section-more {
+  display: flex;
+  align-items: center;
+  font-size: 26rpx;
+  color: #999999;
+}
+
+.arrow-icon {
+  width: 24rpx;
+  height: 24rpx;
+  margin-left: 5rpx;
+}
+
+.order-tabs {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 30rpx;
+}
+
+.tab-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tab-icon-wrapper {
+  position: relative;
+}
+
+.tab-icon {
+  width: 48rpx;
+  height: 48rpx;
+  margin-bottom: 10rpx;
+}
+
+.badge {
+  position: absolute;
+  top: -10rpx;
+  right: -20rpx;
+  background: #ff4d4f;
+  color: #ffffff;
+  font-size: 20rpx;
+  min-width: 32rpx;
+  height: 32rpx;
+  line-height: 32rpx;
+  border-radius: 16rpx;
+  text-align: center;
+  padding: 0 6rpx;
+}
+
+.tab-label {
+  font-size: 24rpx;
+  color: #666666;
+}
+
+.menu-section {
+  margin: 0 20rpx 20rpx;
+  padding: 0 30rpx;
+}
+
+.menu-section .section-header {
+  padding: 20rpx 0;
+}
+
+.menu-list {
+  padding-bottom: 10rpx;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 25rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-icon {
+  width: 44rpx;
+  height: 44rpx;
+  margin-right: 20rpx;
+}
+
+.menu-title {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.become-distributor {
+  margin: 0 20rpx 20rpx;
+  padding: 25rpx 30rpx;
+}
+
+.distributor-content {
+  display: flex;
+  align-items: center;
+}
+
+.distributor-icon {
+  width: 60rpx;
+  height: 60rpx;
+  margin-right: 20rpx;
+}
+
+.distributor-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.distributor-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.distributor-desc {
+  font-size: 24rpx;
+  color: #999999;
+  margin-top: 5rpx;
+}
+
+.logout-section {
+  padding: 40rpx;
+}
+
+.logout-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 88rpx;
+  background-color: #ffffff;
+  border-radius: 44rpx;
+  border: 2rpx solid #eeeeee;
+}
+
+.logout-btn text {
+  font-size: 30rpx;
+  color: #666666;
+}
+
+.safe-area-bottom {
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
+}

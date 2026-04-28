@@ -1,0 +1,92 @@
+<view class="page" wx:if="{{!loading}}">
+  <view class="stats-section card">
+    <view class="stats-header">
+      <text class="stats-title">团队统计</text>
+    </view>
+    <view class="stats-grid">
+      <view class="stat-item">
+        <text class="stat-value">{{stats.totalCount}}</text>
+        <text class="stat-label">总人数</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{stats.level1Count}}</text>
+        <text class="stat-label">一级</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{stats.level2Count}}</text>
+        <text class="stat-label">二级</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value highlight">{{stats.todayNew}}</text>
+        <text class="stat-label">今日新增</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="filter-section card">
+    <view class="filter-list">
+      <view class="filter-item {{currentLevel === 0 ? 'active' : ''}}" bindtap="switchLevel" data-level="0">
+        <text>全部</text>
+      </view>
+      <view class="filter-item {{currentLevel === 1 ? 'active' : ''}}" bindtap="switchLevel" data-level="1">
+        <text>一级</text>
+      </view>
+      <view class="filter-item {{currentLevel === 2 ? 'active' : ''}}" bindtap="switchLevel" data-level="2">
+        <text>二级</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="team-section card" wx:if="{{teamList.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">团队成员</text>
+    </view>
+    
+    <view class="team-list">
+      <view class="team-item" wx:for="{{teamList}}" wx:key="_id">
+        <view class="member-info" bindtap="goToMemberDetail" data-id="{{item.memberId}}">
+          <image class="member-avatar" src="{{item.member.avatarUrl || '/images/default-avatar.png'}}"></image>
+          <view class="member-detail">
+            <view class="member-name-row">
+              <text class="member-name">{{item.member.nickName || '微信用户'}}</text>
+              <view class="level-badge">
+                <text class="level-text">{{item.levelText}}</text>
+              </view>
+            </view>
+            <text class="join-time">加入时间: {{item.createTime}}</text>
+          </view>
+        </view>
+        <view class="member-actions">
+          <view class="action-btn" bindtap="goToMemberOrders" data-id="{{item.memberId}}">
+            <text>查看订单</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-section card" wx:else>
+    <image class="empty-image" src="/images/empty-team.png"></image>
+    <text class="empty-text">暂无团队成员</text>
+    <view class="empty-tip">
+      <text>邀请好友加入您的团队，一起赚钱吧！</text>
+    </view>
+    <view class="invite-btn" open-type="share">
+      <text>立即邀请</text>
+    </view>
+  </view>
+
+  <view class="load-more" wx:if="{{loading && teamList.length > 0}}">
+    <text>加载更多...</text>
+  </view>
+
+  <view class="no-more" wx:if="{{!hasMore && teamList.length > 0}}">
+    <text>没有更多了</text>
+  </view>
+
+  <view class="safe-area-bottom"></view>
+</view>
+
+<view class="loading-page" wx:if="{{loading && teamList.length === 0}}">
+  <text>加载中...</text>
+</view>
