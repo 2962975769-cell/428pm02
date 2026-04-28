@@ -1,0 +1,124 @@
+<view class="page">
+  <view class="balance-section card">
+    <view class="section-header">
+      <text class="section-title">可提现佣金</text>
+    </view>
+    <view class="balance-info">
+      <text class="balance-amount">¥{{availableCommission.toFixed(2)}}</text>
+    </view>
+    <view class="quick-input">
+      <view class="quick-btn" bindtap="quickInput" data-type="half">
+        <text>提现一半</text>
+      </view>
+      <view class="quick-btn" bindtap="quickInput" data-type="all">
+        <text>全部提现</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="form-section card">
+    <view class="section-header">
+      <text class="section-title">提现信息</text>
+    </view>
+    
+    <view class="form-item">
+      <view class="form-label">提现金额</view>
+      <view class="form-value-row">
+        <text class="currency">¥</text>
+        <input class="form-input amount-input" type="digit" placeholder="请输入提现金额" value="{{withdrawAmount}}" bindinput="onAmountInput"></input>
+      </view>
+      <view class="form-tip">最低提现{{minWithdrawAmount}}元</view>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">提现方式</view>
+      <view class="form-value-row" bindtap="showBankPicker">
+        <text class="form-value {{bankName ? '' : 'placeholder'}}">{{bankName || '请选择提现方式'}}</text>
+        <image class="arrow-icon" src="/images/icon/arrow-down.png"></image>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">收款账号</view>
+      <view class="form-value-row">
+        <input class="form-input" type="text" placeholder="请输入收款账号" value="{{bankAccount}}" bindinput="onBankAccountInput"></input>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">收款人姓名</view>
+      <view class="form-value-row">
+        <input class="form-input" type="text" placeholder="请输入收款人姓名" value="{{accountName}}" bindinput="onAccountNameInput"></input>
+      </view>
+    </view>
+  </view>
+
+  <view class="preview-section card" wx:if="{{withdrawAmount}}">
+    <view class="section-header">
+      <text class="section-title">预计到账</text>
+    </view>
+    <view class="preview-list">
+      <view class="preview-item">
+        <text class="preview-label">提现金额</text>
+        <text class="preview-value">¥{{withdrawAmount}}</text>
+      </view>
+      <view class="preview-item">
+        <text class="preview-label">提现手续费({{(feeRate * 100).toFixed(1)}}%)</text>
+        <text class="preview-value">-¥{{getFee()}}</text>
+      </view>
+      <view class="preview-item total">
+        <text class="preview-label">预计到账</text>
+        <text class="preview-value total-value">¥{{getRealAmount()}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="rules-section card">
+    <view class="section-header">
+      <text class="section-title">提现规则</text>
+    </view>
+    <view class="rules-content">
+      <view class="rule-item">
+        <text class="rule-dot"></text>
+        <text class="rule-text">最低提现{{minWithdrawAmount}}元</text>
+      </view>
+      <view class="rule-item">
+        <text class="rule-dot"></text>
+        <text class="rule-text">提现手续费为提现金额的{{(feeRate * 100).toFixed(1)}}%</text>
+      </view>
+      <view class="rule-item">
+        <text class="rule-dot"></text>
+        <text class="rule-text">提现申请提交后，将在3个工作日内审核</text>
+      </view>
+      <view class="rule-item">
+        <text class="rule-dot"></text>
+        <text class="rule-text">审核通过后，资金将在1-3个工作日内到账</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="safe-area-bottom" style="height: 140rpx;"></view>
+</view>
+
+<view class="bottom-bar safe-area-bottom">
+  <view class="submit-btn {{submitting ? 'disabled' : ''}}" bindtap="submitWithdraw">
+    <text>{{submitting ? '提交中...' : '提交申请'}}</text>
+  </view>
+</view>
+
+<view class="picker-mask" wx:if="{{showBankPicker}}" bindtap="hideBankPicker"></view>
+<view class="picker-container {{showBankPicker ? 'show' : ''}}">
+  <view class="picker-header">
+    <text class="picker-title">选择提现方式</text>
+    <view class="picker-cancel" bindtap="hideBankPicker">
+      <text>取消</text>
+    </view>
+  </view>
+  <picker-view class="picker-view" indicator-style="height: 80rpx;" value="{{[0]}}" bindchange="onBankSelect">
+    <picker-view-column>
+      <view class="picker-item" wx:for="{{bankList}}" wx:key="*this">
+        <text>{{item}}</text>
+      </view>
+    </picker-view-column>
+  </picker-view>
+</view>

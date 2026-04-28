@@ -1,0 +1,241 @@
+.page {
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+.stats-section {
+  margin: 20rpx;
+  padding: 20rpx 30rpx;
+}
+
+.stats-header {
+  margin-bottom: 20rpx;
+}
+
+.stats-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.stats-grid {
+  display: flex;
+  justify-content: space-between;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.stat-value {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 8rpx;
+}
+
+.stat-value.highlight {
+  color: #ff6b6b;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.filter-section {
+  margin: 0 20rpx 20rpx;
+  padding: 0 30rpx;
+}
+
+.filter-list {
+  display: flex;
+  padding: 15rpx 0;
+}
+
+.filter-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12rpx 0;
+  background-color: #f5f5f5;
+  border-radius: 8rpx;
+  margin-right: 15rpx;
+}
+
+.filter-item:last-child {
+  margin-right: 0;
+}
+
+.filter-item.active {
+  background-color: #ff6b6b;
+}
+
+.filter-item text {
+  font-size: 26rpx;
+  color: #666666;
+}
+
+.filter-item.active text {
+  color: #ffffff;
+}
+
+.team-section {
+  margin: 0 20rpx 20rpx;
+  padding: 20rpx 30rpx;
+}
+
+.section-header {
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.team-list {
+  padding-top: 10rpx;
+}
+
+.team-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.team-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.member-info {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.member-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  margin-right: 15rpx;
+}
+
+.member-detail {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.member-name-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.member-name {
+  font-size: 28rpx;
+  color: #333333;
+  margin-right: 10rpx;
+}
+
+.level-badge {
+  display: inline-flex;
+  align-items: center;
+  background-color: #fff1f0;
+  padding: 2rpx 12rpx;
+  border-radius: 4rpx;
+}
+
+.level-text {
+  font-size: 20rpx;
+  color: #ff6b6b;
+}
+
+.join-time {
+  font-size: 22rpx;
+  color: #999999;
+}
+
+.member-actions {
+  display: flex;
+  align-items: center;
+}
+
+.action-btn {
+  padding: 8rpx 20rpx;
+  background-color: #f5f5f5;
+  border-radius: 20rpx;
+}
+
+.action-btn text {
+  font-size: 24rpx;
+  color: #666666;
+}
+
+.empty-section {
+  margin: 20rpx;
+  padding: 60rpx 30rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.empty-image {
+  width: 160rpx;
+  height: 160rpx;
+  margin-bottom: 20rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999999;
+  margin-bottom: 15rpx;
+}
+
+.empty-tip {
+  margin-bottom: 30rpx;
+}
+
+.empty-tip text {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.invite-btn {
+  padding: 15rpx 60rpx;
+  background: linear-gradient(135deg, #ff6b6b 0%, #ff8e8e 100%);
+  border-radius: 50rpx;
+}
+
+.invite-btn text {
+  font-size: 28rpx;
+  color: #ffffff;
+}
+
+.load-more,
+.no-more {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40rpx 0;
+  font-size: 26rpx;
+  color: #999999;
+}
+
+.loading-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-size: 28rpx;
+  color: #999999;
+}

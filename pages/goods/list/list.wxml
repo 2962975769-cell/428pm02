@@ -1,0 +1,84 @@
+<view class="page">
+  <view class="search-bar">
+    <view class="search-box">
+      <image class="search-icon" src="/images/icon/search.png"></image>
+      <input class="search-input" placeholder="搜索商品" value="{{keyword}}" bindinput="onSearchInput" bindconfirm="onSearch" confirm-type="search"></input>
+    </view>
+    <view class="search-btn" bindtap="onSearch">搜索</view>
+  </view>
+
+  <view class="category-bar" wx:if="{{categories.length > 0}}">
+    <scroll-view class="category-scroll" scroll-x="true">
+      <view class="category-list">
+        <view class="category-item {{categoryId === item._id ? 'active' : ''}}" wx:for="{{categories}}" wx:key="_id" bindtap="onCategoryChange" data-id="{{item._id}}">
+          <text>{{item.name}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="sort-bar">
+    <view class="sort-item {{sortType === 'default' ? 'active' : ''}}" bindtap="onSortChange" data-type="default">
+      <text>综合</text>
+    </view>
+    <view class="sort-item {{sortType === 'sales' ? 'active' : ''}}" bindtap="onSortChange" data-type="sales">
+      <text>销量</text>
+    </view>
+    <view class="sort-item {{sortType === 'price' ? 'active' : ''}}" bindtap="onSortChange" data-type="price">
+      <text>价格</text>
+      <view class="price-icon">
+        <image class="up-icon {{sortType === 'price' && sortOrder === 'asc' ? 'active' : ''}}" src="/images/icon/arrow-up.png"></image>
+        <image class="down-icon {{sortType === 'price' && sortOrder === 'desc' ? 'active' : ''}}" src="/images/icon/arrow-down.png"></image>
+      </view>
+    </view>
+    <view class="sort-item {{sortType === 'new' ? 'active' : ''}}" bindtap="onSortChange" data-type="new">
+      <text>新品</text>
+    </view>
+  </view>
+
+  <view class="goods-container">
+    <view class="goods-list" wx:if="{{goodsList.length > 0}}">
+      <view class="goods-item" wx:for="{{goodsList}}" wx:key="_id">
+        <view class="goods-image-box" bindtap="goToGoodsDetail" data-id="{{item._id}}">
+          <image class="goods-image" src="{{item.image}}" mode="aspectFill"></image>
+          <view class="goods-tags" wx:if="{{item.isHot || item.isNew}}">
+            <text class="tag tag-hot" wx:if="{{item.isHot}}">热卖</text>
+            <text class="tag tag-new" wx:if="{{item.isNew}}">新品</text>
+          </view>
+        </view>
+        <view class="goods-info">
+          <view class="goods-name" bindtap="goToGoodsDetail" data-id="{{item._id}}">{{item.name}}</view>
+          <view class="goods-bottom">
+            <view class="goods-price-row">
+              <text class="goods-price">¥{{item.price}}</text>
+              <text class="goods-original-price" wx:if="{{item.originalPrice > item.price}}">¥{{item.originalPrice}}</text>
+            </view>
+            <view class="goods-action">
+              <text class="goods-sales">已售{{item.sales}}件</text>
+              <view class="add-cart-btn" catchtap="addToCart" data-goods="{{item}}">
+                <image class="cart-icon" src="/images/icon/add-cart.png"></image>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{goodsList.length === 0 && !loading}}">
+      <image class="empty-image" src="/images/empty-goods.png"></image>
+      <text class="empty-text">暂无商品</text>
+    </view>
+
+    <view class="loading-state" wx:if="{{loading && goodsList.length === 0}}">
+      <text>加载中...</text>
+    </view>
+
+    <view class="load-more" wx:if="{{loading && goodsList.length > 0}}">
+      <text>加载更多...</text>
+    </view>
+
+    <view class="no-more" wx:if="{{!hasMore && goodsList.length > 0}}">
+      <text>没有更多了</text>
+    </view>
+  </view>
+</view>

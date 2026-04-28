@@ -1,0 +1,98 @@
+<view class="page" wx:if="{{!loading}}">
+  <view class="stats-section card">
+    <view class="stats-header">
+      <text class="stats-title">佣金统计</text>
+    </view>
+    <view class="stats-grid">
+      <view class="stat-item">
+        <text class="stat-value">{{stats.totalIncome}}</text>
+        <text class="stat-label">累计佣金</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value pending">{{stats.pendingIncome}}</text>
+        <text class="stat-label">待结算</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value settled">{{stats.settledIncome}}</text>
+        <text class="stat-label">已结算</text>
+      </view>
+    </view>
+    <view class="withdraw-btn" bindtap="applyWithdraw">
+      <text>申请提现</text>
+    </view>
+  </view>
+
+  <view class="filter-section card">
+    <view class="filter-list">
+      <view class="filter-item {{currentStatus === '' ? 'active' : ''}}" bindtap="switchStatus" data-status="">
+        <text>全部</text>
+      </view>
+      <view class="filter-item {{currentStatus === 'pending' ? 'active' : ''}}" bindtap="switchStatus" data-status="pending">
+        <text>待结算</text>
+      </view>
+      <view class="filter-item {{currentStatus === 'settled' ? 'active' : ''}}" bindtap="switchStatus" data-status="settled">
+        <text>已结算</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="list-section card" wx:if="{{commissionList.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">佣金明细</text>
+    </view>
+    
+    <view class="commission-list">
+      <view class="commission-item" wx:for="{{commissionList}}" wx:key="_id">
+        <view class="item-header">
+          <text class="goods-name">{{item.goodsName}}</text>
+          <view class="status-badge" style="background-color: {{item.statusColor}};">
+            <text>{{item.statusText}}</text>
+          </view>
+        </view>
+        <view class="item-body">
+          <view class="item-row">
+            <text class="item-label">订单号</text>
+            <text class="item-value">{{item.orderNo}}</text>
+          </view>
+          <view class="item-row">
+            <text class="item-label">佣金比例</text>
+            <text class="item-value">{{item.rate}}%</text>
+          </view>
+          <view class="item-row">
+            <text class="item-label">分销层级</text>
+            <text class="item-value">第{{item.level}}级</text>
+          </view>
+        </view>
+        <view class="item-footer">
+          <text class="create-time">{{item.createTime}}</text>
+          <text class="commission-amount">+¥{{item.amount.toFixed(2)}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-section card" wx:else>
+    <image class="empty-image" src="/images/empty-commission.png"></image>
+    <text class="empty-text">暂无佣金记录</text>
+    <view class="empty-tip">
+      <text>分享商品给好友，赚取佣金吧！</text>
+    </view>
+    <view class="share-btn" open-type="share">
+      <text>去分享</text>
+    </view>
+  </view>
+
+  <view class="load-more" wx:if="{{loading && commissionList.length > 0}}">
+    <text>加载更多...</text>
+  </view>
+
+  <view class="no-more" wx:if="{{!hasMore && commissionList.length > 0}}">
+    <text>没有更多了</text>
+  </view>
+
+  <view class="safe-area-bottom"></view>
+</view>
+
+<view class="loading-page" wx:if="{{loading && commissionList.length === 0}}">
+  <text>加载中...</text>
+</view>
